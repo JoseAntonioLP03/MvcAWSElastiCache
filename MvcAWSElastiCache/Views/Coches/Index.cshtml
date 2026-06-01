@@ -1,0 +1,28 @@
+@model IEnumerable<MvcAWSElastiCache.Models.Coche>
+
+@{
+    ViewData["Title"] = "Catálogo de Coches";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Catálogo de Vehículos</h2>
+    <p class="text-secondary">Explora nuestra selección disponible.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var coche in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <img src="@coche.Imagen" class="card-img-top" alt="@coche.Marca @coche.Modelo" />
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">@coche.Marca</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@coche.Modelo</h6>
+                </div>
+                <div class="card-footer bg-white border-top-0 mb-3 px-3">
+                    <a class="btn btn-outline-primary w-100" asp-action="Details" asp-route-id="@coche.IdCoche">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
